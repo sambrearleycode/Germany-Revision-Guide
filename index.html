@@ -120,19 +120,29 @@ body {
 .main { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .topbar {
   position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--border);
-  padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 22px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  box-shadow: 0 1px 2px rgba(15,23,42,.04);
 }
-.topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
 .menu-btn {
-  display: none; border: 1px solid var(--border); background: var(--surface); color: var(--text);
-  padding: 6px 10px; border-radius: 8px; cursor: pointer; font-weight: 700;
+  display: none; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 38px; height: 38px; padding: 0; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text); border-radius: 10px;
+  cursor: pointer; font-size: 18px; font-weight: 700; line-height: 1;
 }
-.crumb { font-size: 13px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.crumb {
+  font-size: 14.5px; font-weight: 700; color: var(--text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.topbar-actions .pill-btn {
+  height: 36px; padding: 0 13px; white-space: nowrap; justify-content: center;
+}
 .pill-btn {
-  display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 9px;
-  border: 1px solid var(--border); background: var(--surface); color: var(--text);
-  font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 7px 12px; border-radius: 9px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-family: inherit;
+  font-size: 12.5px; font-weight: 600; cursor: pointer; line-height: 1.2;
 }
 .pill-btn:hover { background: var(--surface-2); }
 .pill-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
@@ -217,6 +227,30 @@ body {
 .prose-card th, .prose-card td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; }
 .prose-card th { background: var(--surface-2); font-weight: 700; }
 
+/* Archive Photos & Inline SVG Diagrams */
+.archive-fig {
+  margin: 0 0 22px; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden; cursor: zoom-in; transition: transform .15s;
+}
+.archive-fig:hover { transform: translateY(-1px); }
+.archive-fig img { width: 100%; max-height: 360px; object-fit: cover; display: block; background: #0f172a; }
+.archive-fig figcaption { padding: 12px 16px; font-size: .88em; line-height: 1.45; }
+.archive-credit { display: block; margin-top: 4px; font-size: .82em; color: var(--text-muted); }
+.svg-diagram {
+  margin: 0 0 22px; background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 16px 18px; overflow-x: auto;
+}
+.svg-title { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--accent); margin-bottom: 10px; }
+.svg-diagram svg { width: 100%; height: auto; display: block; }
+.lightbox {
+  position: fixed; inset: 0; background: rgba(15,23,42,.88); z-index: 100;
+  display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox-inner { max-width: 960px; width: 100%; text-align: center; color: #f8fafc; }
+.lightbox-inner img { max-width: 100%; max-height: 78vh; border-radius: 10px; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+.lightbox-cap { margin-top: 12px; font-size: 14px; line-height: 1.45; color: #e2e8f0; }
+
 /* Comprehension Cards */
 .qa-card {
   background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
@@ -285,7 +319,24 @@ body {
   .sidebar.open { transform: translateX(0); }
   .main { margin-left: 0; }
   .menu-btn { display: inline-flex; }
-  .content { padding: 18px 16px 60px; }
+  .topbar {
+    flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 14px;
+  }
+  .topbar-left { width: 100%; }
+  .crumb { font-size: 14.5px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+  .topbar-actions {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%;
+  }
+  .topbar-actions .pill-btn {
+    height: 34px; padding: 0 6px; font-size: 12px; width: 100%;
+  }
+  .content { padding: 16px 14px 64px; }
+  .tab-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .tab-btn { min-width: 0; padding: 8px 6px; font-size: 12.5px; }
+  .fc-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .fc-controls .pill-btn { width: 100%; padding: 9px 10px; }
+  .sub-header { padding: 16px 16px; }
+  .prose-card { padding: 18px 16px; }
 }
 @media print {
   .sidebar, .topbar, .tab-bar, .drawer, .drawer-backdrop, #reading-ruler { display: none !important; }
@@ -296,6 +347,12 @@ body {
 </head>
 <body>
 <div id="reading-ruler"></div>
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+  <div class="lightbox-inner">
+    <img id="lbImg" src="" alt="">
+    <div class="lightbox-cap" id="lbCap"></div>
+  </div>
+</div>
 
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-header">
@@ -314,13 +371,13 @@ body {
 <div class="main">
   <header class="topbar">
     <div class="topbar-left">
-      <button class="menu-btn" id="menuBtn">☰ Menu</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
       <div class="crumb" id="crumb">Revision Dashboard</div>
     </div>
     <div class="topbar-actions">
-      <button class="pill-btn" id="ttsBtn" title="Read current page aloud">🔊 Read Aloud</button>
-      <button class="pill-btn" id="rulerBtn" title="Toggle line-focus reading ruler">📏 Reading Ruler</button>
-      <button class="pill-btn primary" id="a11yBtn">Aa Display &amp; Dyslexia</button>
+      <button class="pill-btn" id="ttsBtn" title="Read current page aloud">🔊 Read</button>
+      <button class="pill-btn" id="rulerBtn" title="Toggle line-focus reading ruler">📏 Ruler</button>
+      <button class="pill-btn primary" id="a11yBtn" title="Display, Fonts &amp; Dyslexia settings">Aa Display</button>
     </div>
   </header>
   <main class="content" id="app"></main>
@@ -522,7 +579,7 @@ function openSubtopic(id, tab = 'notes') {
 function renderSubtopic(id) {
   const s = APP_DATA.subtopics.find(x => x.id === id);
   if (!s) return renderDashboard();
-  document.getElementById('crumb').textContent = `${s.yr} · ${s.themeTitle} · ${s.shortTitle}`;
+  document.getElementById('crumb').textContent = `${s.code} · ${s.shortTitle}`;
   const rag = state.rag[id] || '';
   const idx = APP_DATA.subtopics.findIndex(x => x.id === id);
   const prev = APP_DATA.subtopics[idx - 1];
@@ -530,7 +587,15 @@ function renderSubtopic(id) {
 
   let bodyHtml = '';
   if (currentTab === 'notes') {
-    bodyHtml = `<div class="prose-card" id="ttsTarget">${s.html}</div>`;
+    let mediaHtml = '';
+    if (s.image && s.image.file) {
+      const capEsc = (s.image.caption + ' — ' + s.image.credit).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+      mediaHtml += `<figure class="archive-fig" onclick="openLightbox('${s.image.file}','${capEsc}')"><img src="${s.image.file}" alt="${s.image.caption.replace(/"/g,'&quot;')}" loading="lazy"><figcaption><strong>Archive Photograph:</strong> ${s.image.caption}<span class="archive-credit">${s.image.credit} · Tap image to zoom</span></figcaption></figure>`;
+    }
+    if (s.diagram) {
+      mediaHtml += s.diagram;
+    }
+    bodyHtml = `<div class="prose-card" id="ttsTarget">${mediaHtml}${s.html}</div>`;
   } else if (currentTab === 'recall') {
     bodyHtml = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
@@ -738,6 +803,13 @@ function markFc(subId, realIdx, gotIt) {
   }
 }
 
+function openLightbox(src, cap) {
+  document.getElementById('lbImg').src = src;
+  document.getElementById('lbCap').textContent = cap;
+  document.getElementById('lightbox').classList.add('open');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open'); });
+
 function openView(type) {
   stopTTS();
   currentView = { type };
@@ -818,7 +890,7 @@ function stopTTS() {
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   speaking = false;
   const b = document.getElementById('ttsBtn');
-  if (b) { b.classList.remove('speaking'); b.textContent = '🔊 Read Aloud'; }
+  if (b) { b.classList.remove('speaking'); b.textContent = '🔊 Read'; }
 }
 document.getElementById('ttsBtn').addEventListener('click', () => {
   if (!('speechSynthesis' in window)) return alert('Read Aloud is not supported in this browser.');
@@ -832,7 +904,7 @@ document.getElementById('ttsBtn').addEventListener('click', () => {
   utter.onend = stopTTS;
   speaking = true;
   document.getElementById('ttsBtn').classList.add('speaking');
-  document.getElementById('ttsBtn').textContent = '⏹ Stop Reading';
+  document.getElementById('ttsBtn').textContent = '⏹ Stop';
   window.speechSynthesis.speak(utter);
 });
 
