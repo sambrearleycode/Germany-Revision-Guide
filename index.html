@@ -242,6 +242,101 @@ body {
 }
 .svg-title { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--accent); margin-bottom: 10px; }
 .svg-diagram svg { width: 100%; height: auto; display: block; }
+/* Styled Visual Flowcharts & Causal Diagrams */
+.flow-box {
+  margin: 18px 0 22px; padding: 18px 20px; border-radius: 14px;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.flow-root {
+  background: var(--accent); color: #fff; border-radius: 11px;
+  padding: 11px 16px; text-align: center; font-weight: 800; font-size: .95em;
+  letter-spacing: .01em; box-shadow: 0 2px 6px rgba(15,23,42,.12);
+}
+.flow-root-sub { display: block; font-weight: 500; font-size: .85em; opacity: .92; margin-top: 3px; }
+.flow-step {
+  background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: 10px; padding: 11px 15px; box-shadow: 0 1px 3px rgba(15,23,42,.05);
+}
+.flow-step-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+.flow-title { font-weight: 800; color: var(--accent); font-size: .95em; }
+.flow-sep { color: var(--text-muted); font-weight: 700; }
+.flow-detail { color: var(--text); font-size: .93em; }
+.flow-step ul, .flow-branch ul, .flow-outcome ul, .flow-stats ul {
+  margin: 7px 0 0; padding-left: 1.25em; font-size: .9em;
+}
+.flow-step li, .flow-branch li, .flow-outcome li, .flow-stats li { margin-bottom: 3px; }
+.flow-arrow {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin: 7px 0; color: var(--accent); font-weight: 800; font-size: 16px; line-height: 1;
+}
+.flow-note {
+  font-size: 11.5px; font-weight: 700; color: var(--accent);
+  background: var(--accent-soft); padding: 3px 10px; border-radius: 999px;
+}
+.flow-grid { display: grid; gap: 12px; }
+.flow-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.flow-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.flow-branch {
+  background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--accent);
+  border-radius: 10px; padding: 12px 14px; box-shadow: 0 1px 3px rgba(15,23,42,.05);
+}
+.flow-branch-title { font-weight: 800; color: var(--accent); font-size: .92em; margin-bottom: 4px; }
+.flow-branch-sub { font-size: .86em; color: var(--text-muted); margin-bottom: 4px; }
+.flow-vs-wrap { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: stretch; }
+.flow-vs-badge {
+  align-self: center; background: var(--accent); color: #fff; font-weight: 800;
+  font-size: 12px; padding: 6px 10px; border-radius: 999px; letter-spacing: .05em;
+}
+.flow-outcome {
+  background: var(--accent-soft); border: 2px solid var(--accent); border-radius: 11px;
+  padding: 12px 16px; text-align: left;
+}
+.flow-outcome-title { font-weight: 800; color: var(--accent); font-size: .95em; text-align: center; }
+.flow-stats {
+  background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: 10px; padding: 12px 16px; margin: 14px 0 18px;
+}
+@media (max-width: 680px) {
+  .flow-grid.cols-2, .flow-grid.cols-3, .flow-vs-wrap { grid-template-columns: 1fr; }
+  .flow-vs-badge { justify-self: center; }
+}
+/* Past-Question Key-Terms, Criteria & Themes Flashcards */
+.exam-mode-bar { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:18px; }
+@media (max-width:580px) { .exam-mode-bar { grid-template-columns:1fr; } }
+.exam-mode-btn {
+  border:1.5px solid var(--border); background:var(--surface); color:var(--text-muted);
+  font-family:inherit; font-size:13.5px; font-weight:800; padding:12px 14px; border-radius:12px;
+  cursor:pointer; box-shadow:var(--shadow); transition:all .15s;
+}
+.exam-mode-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+.pq-card-stage {
+  background:var(--surface); border:2px solid var(--accent); border-radius:16px;
+  padding:24px 26px; min-height:270px; cursor:pointer; box-shadow:var(--shadow);
+  transition:transform .12s;
+}
+.pq-card-stage:hover { transform:translateY(-1px); }
+.pq-card-stage.back { border-color:#059669; background:var(--surface); }
+.pq-prompt-box {
+  margin-top:18px; padding:13px 16px; border-radius:11px;
+  background:var(--accent-soft); border-left:4px solid var(--accent); font-size:.93em;
+}
+.pq-term-pill {
+  display:inline-block; background:var(--accent); color:#fff; font-size:12px; font-weight:800;
+  padding:3px 10px; border-radius:999px; margin:0 6px 6px 0;
+}
+.pq-sec-title { font-size:.94em; font-weight:800; color:var(--accent); margin:12px 0 6px; text-transform:uppercase; letter-spacing:.03em; }
+.pq-judge {
+  margin-top:12px; padding:11px 14px; border-radius:10px;
+  background:var(--surface-2); border-left:4px solid #059669; font-size:.92em;
+}
+.pq-nav-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-top:14px; }
+.pq-idx-grid { display:flex; flex-wrap:wrap; gap:5px; margin-top:14px; }
+.pq-idx-btn {
+  border:1px solid var(--border); background:var(--surface-2); color:var(--text);
+  font-family:inherit; font-size:11.5px; font-weight:700; padding:4px 9px; border-radius:7px; cursor:pointer;
+}
+.pq-idx-btn.cur { background:var(--accent); color:#fff; border-color:var(--accent); }
+.pq-idx-btn.done { border-color:#059669; color:#047857; background:#d1fae5; }
 .lightbox {
   position: fixed; inset: 0; background: rgba(15,23,42,.88); z-index: 100;
   display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
@@ -343,6 +438,57 @@ body {
   .main { margin: 0 !important; }
   .prose-card { border: none; box-shadow: none; padding: 0; }
 }
+
+/* AQA 2O Germany Interactive 5-Overlay WWII, Home Front, Opposition & Holocaust Atlas */
+.gww2-stage-bar { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin:14px 0 12px; }
+@media (max-width:720px) { .gww2-stage-bar { grid-template-columns:repeat(2, 1fr); } }
+.gww2-s-btn {
+  border:1.5px solid var(--border); background:var(--surface-2); color:var(--text);
+  border-radius:11px; padding:9px 8px; cursor:pointer; font-family:inherit;
+  display:flex; flex-direction:column; align-items:center; gap:2px; transition:all .15s;
+}
+.gww2-s-btn strong { font-size:13px; }
+.gww2-s-btn span { font-size:11px; opacity:.82; text-align:center; }
+.gww2-s-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); box-shadow:var(--shadow); }
+.gww2-toggles { display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin:10px 0 8px; }
+.gww2-t-chip {
+  border:1.5px solid var(--border); background:var(--surface); font-family:inherit;
+  font-size:12px; font-weight:800; padding:6px 11px; border-radius:999px; cursor:pointer; transition:all .12s;
+}
+.gww2-presets { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:4px; }
+.gww2-layout { display:grid; grid-template-columns:1.35fr 1fr; gap:16px; align-items:start; }
+@media (max-width:960px) { .gww2-layout { grid-template-columns:1fr; } }
+.gww2-svg-wrap svg { width:100%; height:auto; display:block; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.12); }
+.gww2-pin { cursor:pointer; }
+.gww2-pin circle { transition:r .14s, filter .14s; filter:drop-shadow(0 2px 4px rgba(0,0,0,.5)); }
+.gww2-pin:hover circle { filter:drop-shadow(0 3px 7px rgba(0,0,0,.7)) brightness(1.12); }
+.gww2-node-list { display:grid; gap:6px; margin-top:10px; max-height:250px; overflow-y:auto; padding-right:4px; }
+.gww2-n-row {
+  text-align:left; width:100%; border:1.5px solid var(--border); background:var(--surface-2);
+  color:var(--text); font-family:inherit; font-size:12.5px; padding:8px 10px; border-radius:9px;
+  cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:8px;
+}
+.gww2-n-row.active { background:var(--surface); border-color:var(--accent); font-weight:700; box-shadow:var(--shadow); }
+.gww2-badge { display:inline-block; font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; color:#fff; }
+.gww2-hist-box { background:var(--accent-soft); border-left:4px solid var(--accent); border-radius:9px; padding:10px 13px; font-size:.9em; margin-bottom:10px; }
+.gww2-exam-box { background:var(--surface-2); border-left:4px solid #059669; border-radius:9px; padding:10px 13px; font-size:.9em; }
+.gww2-cta {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  background:var(--accent-soft); border:1.5px solid var(--accent); border-radius:12px;
+  padding:12px 16px; margin:0 0 18px;
+}
+.gww2-hol-chain {
+  background:var(--surface); border:1.5px solid #991b1b; border-radius:14px;
+  padding:16px 18px; margin-top:16px; box-shadow:var(--shadow);
+}
+.gww2-hol-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:10px; margin-top:10px; }
+@media (max-width:860px) { .gww2-hol-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+@media (max-width:520px) { .gww2-hol-grid { grid-template-columns:1fr; } }
+.gww2-hol-col {
+  background:var(--surface-2); border:1px solid var(--border); border-top:3px solid #991b1b;
+  border-radius:10px; padding:10px 12px; font-size:12.5px; cursor:pointer;
+}
+
 </style>
 </head>
 <body>
@@ -482,6 +628,7 @@ function renderNav() {
   const hubs = [
     { type:'dashboard', icon:'📊', label:'Revision Dashboard' },
     { type:'timeline', icon:'🗓️', label:'Master Timeline (1918–1945)' },
+    { type:'ww2atlas', icon:'🗺️', label:'WWII & Holocaust Atlas (1939–45)' },
     { type:'historiography', icon:'📚', label:'A* Historiography Hub' },
     { type:'exams', icon:'🎯', label:'Exam Skills & Past Questions' }
   ];
@@ -528,6 +675,7 @@ function renderDashboard(ragOnly = 'ALL') {
       <p>Interactive 2026–2027 Revision Companion · Full A* content, sub-topic quizzes, flashcards, verified 2017–2025 past questions &amp; dyslexia-friendly controls.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <button class="pill-btn" style="background:#fff;color:#4f46e5;border:none;font-weight:700;" onclick="openSubtopic('${subs[0]?subs[0].id:'1A'}')">Start Revising →</button>
+        <button class="pill-btn" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35);" onclick="openView('ww2atlas')">🗺️ WWII &amp; Holocaust Atlas</button>
         <button class="pill-btn" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35);" onclick="openView('exams')">🎯 Exam Skills &amp; Past Papers</button>
       </div>
     </div>
@@ -817,6 +965,7 @@ function openView(type) {
   renderNav();
   if (type === 'dashboard') renderDashboard();
   else if (type === 'timeline') renderTimeline();
+  else if (type === 'ww2atlas') renderGermanyWw2Atlas();
   else if (type === 'historiography') renderHistoriography();
   else if (type === 'exams') renderExams();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -848,10 +997,120 @@ function renderHistoriography() {
     </div>`;
 }
 
+let pqState = { mode: 'toolkit', filterYr: 'ALL', idx: 0, flipped: false, order: null };
+
+function getPqDeck() {
+  const all = APP_DATA.pastQuestionCards || [];
+  let list = all.filter(c => pqState.filterYr === 'ALL' || c.yr === pqState.filterYr);
+  if (pqState.order && pqState.order.length === list.length) {
+    const byId = {}; list.forEach(c => byId[c.id] = c);
+    const mapped = pqState.order.map(id => byId[id]).filter(Boolean);
+    if (mapped.length === list.length) return mapped;
+  }
+  return list;
+}
+function setExamMode(m) { pqState.mode = m; pqState.flipped = false; renderExams(pqState.filterYr); }
+function setPqFilter(yr) { pqState.filterYr = yr; pqState.idx = 0; pqState.flipped = false; pqState.order = null; renderExams(yr); }
+function flipPqCard() { pqState.flipped = !pqState.flipped; renderExams(pqState.filterYr); }
+function stepPqCard(d) {
+  const deck = getPqDeck(); if (!deck.length) return;
+  pqState.idx = (pqState.idx + d + deck.length) % deck.length;
+  pqState.flipped = false; renderExams(pqState.filterYr);
+}
+function jumpPqCard(i) { pqState.idx = i; pqState.flipped = false; renderExams(pqState.filterYr); }
+function shufflePqDeck() {
+  const deck = getPqDeck().map(c => c.id);
+  for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+  pqState.order = deck; pqState.idx = 0; pqState.flipped = false; renderExams(pqState.filterYr);
+}
+function togglePqMastered(id) {
+  state.pqMastered = state.pqMastered || {};
+  state.pqMastered[id] = !state.pqMastered[id];
+  saveState(); renderExams(pqState.filterYr);
+}
+
 function renderExams(filterYr = 'ALL') {
+  pqState.filterYr = filterYr;
   document.getElementById('crumb').textContent = 'Exam Skills & Verified Past Questions';
+  const hasPqCards = Array.isArray(APP_DATA.pastQuestionCards) && APP_DATA.pastQuestionCards.length > 0;
+  const modeBar = hasPqCards ? `
+    <div class="exam-mode-bar">
+      <button class="exam-mode-btn ${pqState.mode==='toolkit'?'active':''}" onclick="setExamMode('toolkit')">📚 Exam Toolkit, Skeleton Plans &amp; Past Papers</button>
+      <button class="exam-mode-btn ${pqState.mode==='flashcards'?'active':''}" onclick="setExamMode('flashcards')">🃏 Past-Question Flashcards (Key Terms, Criteria &amp; Themes · ${APP_DATA.pastQuestionCards.length})</button>
+    </div>` : '';
+
+  if (hasPqCards && pqState.mode === 'flashcards') {
+    const deck = getPqDeck();
+    if (pqState.idx >= deck.length) pqState.idx = 0;
+    const card = deck[pqState.idx];
+    state.pqMastered = state.pqMastered || {};
+    const mastCnt = deck.filter(c => state.pqMastered[c.id]).length;
+    const isMast = card && !!state.pqMastered[card.id];
+
+    const cardBody = !card ? '<p>No cards for this filter.</p>' : (!pqState.flipped ? `
+      <div class="pq-card-stage" onclick="flipPqCard()">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <div><span class="badge">${card.year} · ${card.q}</span> <span class="badge">${card.yr}</span> <span class="badge">${card.theme}</span></div>
+          <span style="font-size:12px;font-weight:800;color:var(--text-muted);">FRONT · Card ${pqState.idx+1} of ${deck.length}</span>
+        </div>
+        <h2 style="margin:6px 0 12px;font-size:1.3em;line-height:1.4;">${card.question}</h2>
+        <div class="pq-prompt-box">
+          <strong>🧠 Self-Test Prompt (Think before flipping!):</strong>
+          <ol style="margin:6px 0 0;padding-left:1.3em;">
+            <li>What are the <strong>key evaluative term(s)</strong> in this question, and what <strong>criteria</strong> would you apply to test the statement?</li>
+            <li>What <strong>3–4 logical, analytical themes</strong> would you use to structure an A* essay?</li>
+          </ol>
+        </div>
+        <div style="margin-top:16px;text-align:center;font-size:12.5px;font-weight:700;color:var(--accent);">👆 Tap anywhere on this card to reveal possible criteria &amp; themes</div>
+      </div>` : `
+      <div class="pq-card-stage back" onclick="flipPqCard()">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <div><span class="badge">${card.year} · ${card.q}</span> <span class="badge">${card.theme}</span></div>
+          <span style="font-size:12px;font-weight:800;color:#059669;">BACK · Possible A* Criteria &amp; Themes</span>
+        </div>
+        <div style="font-size:.9em;color:var(--text-muted);margin-bottom:10px;font-style:italic;">${card.question}</div>
+        <div class="pq-sec-title">🔑 Key Evaluative Terms</div>
+        <div>${(card.keyTerms||[]).map(t => `<span class="pq-term-pill">${t}</span>`).join('')}</div>
+        <div class="pq-sec-title">📏 Possible Criteria to Test the Statement</div>
+        <ul style="margin:0 0 8px;padding-left:1.35em;">${(card.criteria||[]).map(c => `<li style="margin-bottom:4px;">${c}</li>`).join('')}</ul>
+        <div class="pq-sec-title">📐 Logical A* Essay Themes</div>
+        <ul style="margin:0 0 8px;padding-left:1.35em;">${(card.themes||[]).map(t => `<li style="margin-bottom:4px;">${t}</li>`).join('')}</ul>
+        <div class="pq-judge"><strong>⚖️ A* Judgement Hook:</strong> ${card.judgementHook}</div>
+        <div style="margin-top:12px;text-align:center;font-size:12px;color:var(--text-muted);">👆 Tap card to flip back to the question</div>
+      </div>`);
+
+    document.getElementById('app').innerHTML = modeBar + `
+      <div class="prose-card" id="ttsTarget">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <h1 style="margin:0 0 4px;font-size:1.45em;">🃏 Past-Question Deconstruction Flashcards</h1>
+            <div style="font-size:.9em;color:var(--text-muted);">Mastered: <strong>${mastCnt} / ${deck.length}</strong> past questions</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="pill-btn ${filterYr==='ALL'?'primary':''}" onclick="setPqFilter('ALL')">All</button>
+            <button class="pill-btn ${filterYr==='Y12'?'primary':''}" onclick="setPqFilter('Y12')">Y12</button>
+            <button class="pill-btn ${filterYr==='Y13'?'primary':''}" onclick="setPqFilter('Y13')">Y13</button>
+            <button class="pill-btn" onclick="shufflePqDeck()">🔀 Shuffle</button>
+          </div>
+        </div>
+        ${cardBody}
+        <div class="pq-nav-row">
+          <button class="pill-btn" onclick="stepPqCard(-1)">← Previous Question</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="pill-btn primary" onclick="flipPqCard()">🔄 Flip Card</button>
+            ${card ? `<button class="pill-btn" style="${isMast?'background:#d1fae5;color:#047857;border-color:#059669;':''}" onclick="togglePqMastered('${card.id}')">${isMast?'✓ Mastered':'○ Mark Mastered'}</button>` : ''}
+          </div>
+          <button class="pill-btn" onclick="stepPqCard(1)">Next Question →</button>
+        </div>
+        <div class="pq-idx-grid">
+          ${deck.map((c, i) => `<button class="pq-idx-btn ${i===pqState.idx?'cur':(state.pqMastered[c.id]?'done':'')}" onclick="jumpPqCard(${i})">${i+1}. ${c.year}</button>`).join('')}
+        </div>
+      </div>`;
+    return;
+  }
+
   const qs = APP_DATA.pastQuestions.filter(q => filterYr === 'ALL' || q.yr === filterYr);
-  document.getElementById('app').innerHTML = `
+  document.getElementById('app').innerHTML = modeBar + `
     <div class="prose-card" style="margin-bottom:20px;" id="ttsTarget">
       <h1 style="margin-top:0;">AQA 7042/2O Exam Skills Toolkit</h1>
       ${APP_DATA.examToolkit}
@@ -884,6 +1143,192 @@ function renderExams(filterYr = 'ALL') {
       </table>
     </div>`;
 }
+
+/* AQA 2O Germany Interactive 5-Overlay WWII, Home Front, Opposition & Holocaust Atlas (1939–1945) */
+let gww2State = {
+  stage: 's1',
+  themes: { military: true, economic: true, social: true, opposition: true, holocaust: true },
+  nodeId: null,
+  showHolocaustChain: false
+};
+
+const GWW2_COORDS = {
+  london:     { x: 226, y: 276 },
+  normandy:   { x: 218, y: 316 },
+  paris:      { x: 246, y: 336 },
+  cologne:    { x: 308, y: 298 },
+  ruhr:       { x: 318, y: 286 },
+  munster:    { x: 322, y: 272 },
+  hamburg:    { x: 344, y: 248 },
+  belsen:     { x: 346, y: 262 },
+  munich:     { x: 356, y: 358 },
+  berlin:     { x: 378, y: 272 },
+  dresden:    { x: 392, y: 304 },
+  wolfslair:  { x: 462, y: 240 },
+  chelmno:    { x: 440, y: 280 },
+  lodz:       { x: 448, y: 292 },
+  warsaw:     { x: 468, y: 278 },
+  treblinka:  { x: 484, y: 270 },
+  belzec:     { x: 492, y: 320 },
+  auschwitz:  { x: 442, y: 326 },
+  budapest:   { x: 452, y: 376 },
+  kiev:       { x: 588, y: 296 },
+  kursk:      { x: 642, y: 262 },
+  leningrad:  { x: 548, y: 128 },
+  moscow:     { x: 644, y: 186 },
+  stalingrad: { x: 750, y: 286 },
+  rome:       { x: 368, y: 466 }
+};
+
+function openGermanyWw2Atlas(stageId, preset) {
+  if (stageId) gww2State.stage = stageId;
+  if (preset) applyGww2Preset(preset, true);
+  gww2State.nodeId = null;
+  openView('ww2atlas');
+}
+function setGww2Stage(s) { gww2State.stage = s; gww2State.nodeId = null; renderGermanyWw2Atlas(); }
+function toggleGww2Theme(t) { gww2State.themes[t] = !gww2State.themes[t]; renderGermanyWw2Atlas(); }
+function toggleHolocaustChain() { gww2State.showHolocaustChain = !gww2State.showHolocaustChain; renderGermanyWw2Atlas(); }
+function selectGww2Node(id, stageOpt) {
+  if (stageOpt) gww2State.stage = stageOpt;
+  gww2State.nodeId = id;
+  renderGermanyWw2Atlas();
+}
+function applyGww2Preset(preset, silent) {
+  const keys = ['military','economic','social','opposition','holocaust'];
+  keys.forEach(k => gww2State.themes[k] = false);
+  if (preset === 'all') keys.forEach(k => gww2State.themes[k] = true);
+  else if (preset === 'homefront') { gww2State.themes.economic = true; gww2State.themes.social = true; }
+  else if (preset === 'holocaust') { gww2State.themes.holocaust = true; gww2State.showHolocaustChain = true; }
+  else if (preset === 'opposition') { gww2State.themes.opposition = true; }
+  else if (preset === 'military') { gww2State.themes.military = true; }
+  else if (gww2State.themes.hasOwnProperty(preset)) { gww2State.themes[preset] = true; }
+  if (!silent) renderGermanyWw2Atlas();
+}
+
+function renderGermanyWw2Atlas() {
+  document.getElementById('crumb').textContent = 'AQA 2O Interactive WWII, Home Front & Holocaust Atlas (1939–1945)';
+  const W = APP_DATA.ww2Atlas;
+  if (!W) { document.getElementById('app').innerHTML = '<div class="prose-card">WWII Atlas loading...</div>'; return; }
+  const stage = W.stages.find(s => s.id === gww2State.stage) || W.stages[0];
+  const themeById = {};
+  W.themes.forEach(t => themeById[t.id] = t);
+
+  const visibleNodes = W.nodes.filter(n => n.stage === stage.id && gww2State.themes[n.theme]);
+  let selNode = visibleNodes.find(n => n.id === gww2State.nodeId) || visibleNodes[0] || null;
+  if (selNode) gww2State.nodeId = selNode.id;
+
+  // Smart radial de-overlap for dense German cities (Berlin, Cologne, Munich, etc.)
+  const cityCounts = {};
+  const offsets = [[0,0],[16,-11],[-16,11],[16,12],[-16,-12],[0,-20],[0,20]];
+  const pinsSvg = visibleNodes.map((n, idx) => {
+    const base = GWW2_COORDS[n.cityKey] || { x: 400, y: 300 };
+    const occ = cityCounts[n.cityKey] || 0;
+    cityCounts[n.cityKey] = occ + 1;
+    const off = offsets[occ % offsets.length];
+    const cx = base.x + off[0], cy = base.y + off[1];
+    const th = themeById[n.theme] || { color: '#1d4ed8', icon: '•' };
+    const active = selNode && selNode.id === n.id;
+    const r = active ? 16.5 : 13;
+    return `<g class="gww2-pin" onclick="selectGww2Node('${n.id}')">
+      <title>${n.date} — ${n.title} (${n.location})</title>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="${th.color}" stroke="${active?'#fde68a':'#ffffff'}" stroke-width="${active?3.4:2}"/>
+      <text x="${cx}" y="${cy+4.2}" text-anchor="middle" fill="#ffffff" font-size="${active?11.5:10}" font-weight="800">${idx+1}</text>
+    </g>`;
+  }).join('');
+
+  const detailCard = selNode ? `
+    <div class="prose-card" id="ttsTarget" style="border-top:5px solid ${(themeById[selNode.theme]||{}).color||'#1d4ed8'};">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+        <span class="gww2-badge" style="background:${(themeById[selNode.theme]||{}).color};">${(themeById[selNode.theme]||{}).icon} ${(themeById[selNode.theme]||{}).name}</span>
+        <div><span class="badge">${selNode.date}</span> ${selNode.subTag ? `<span class="badge">${selNode.subTag}</span>` : ''}</div>
+      </div>
+      <h2 style="margin:4px 0 4px;font-size:1.25em;">${selNode.title}</h2>
+      <div style="font-size:.88em;color:var(--text-muted);margin-bottom:10px;"><strong>📍 Location:</strong> ${selNode.location}</div>
+      <p style="margin:0 0 12px;">${selNode.detail}</p>
+      <div class="gww2-hist-box"><strong>📚 A* Historiography:</strong> ${selNode.historiography}</div>
+      <div class="gww2-exam-box"><strong>🎓 AQA 2O Essay Link:</strong> ${selNode.examLink}</div>
+      <h4 style="margin:14px 0 6px;font-size:.9em;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;">Active Events in ${stage.label} (${visibleNodes.length})</h4>
+      <div class="gww2-node-list">
+        ${visibleNodes.map((n, i) => `
+          <button class="gww2-n-row ${selNode && selNode.id===n.id?'active':''}" onclick="selectGww2Node('${n.id}')">
+            <span><strong>${i+1}.</strong> ${n.title}</span>
+            <span class="gww2-badge" style="background:${(themeById[n.theme]||{}).color};flex-shrink:0;">${n.date}</span>
+          </button>`).join('')}
+      </div>
+    </div>` : `
+    <div class="prose-card">
+      <p style="margin:0;">Toggle at least one thematic overlay above to inspect events on the map.</p>
+    </div>`;
+
+  const holChainHtml = gww2State.showHolocaustChain ? `
+    <div class="gww2-hol-chain">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h3 style="margin:0;color:#991b1b;">🕯️ Cumulative Radicalisation Tracker: Anti-Semitic Policy Escalation (1939–1945)</h3>
+        <button class="pill-btn" onclick="toggleHolocaustChain()">Hide Tracker ✕</button>
+      </div>
+      <div class="gww2-hol-grid">
+        ${W.stages.map(st => {
+          const hNodes = W.nodes.filter(n => n.stage === st.id && n.theme === 'holocaust');
+          return `<div class="gww2-hol-col" onclick="gww2State.themes.holocaust=true;setGww2Stage('${st.id}')">
+            <strong style="color:#991b1b;display:block;margin-bottom:5px;">${st.label}</strong>
+            <ul style="margin:0;padding-left:1.2em;">${hNodes.map(hn => `<li style="margin-bottom:4px;"><strong>${hn.date}:</strong> ${hn.title}</li>`).join('')}</ul>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>` : '';
+
+  document.getElementById('app').innerHTML = `
+    <div class="prose-card" style="margin-bottom:16px;">
+      <span class="badge" style="margin-bottom:6px;">AQA 7042/2O · Year 13 War, Home Front, Resistance &amp; Holocaust (1939–1945)</span>
+      <h1 style="margin:0 0 6px;font-size:1.5em;">Interactive WWII, Home Front &amp; Holocaust Atlas (1939–1945)</h1>
+      <p style="margin:0;color:var(--text-muted);font-size:.93em;">Switch between the <strong>4 stages of WWII</strong> and toggle any combination of the <strong>5 A-Level thematic layers</strong> to connect military turning points with economic/social impacts, German opposition (White Rose, Cologne Navajos, Hamburg Swing Youth, July Bomb Plot), and the escalation of the Holocaust.</p>
+
+      <div class="gww2-stage-bar">
+        ${W.stages.map(s => `<button class="gww2-s-btn ${s.id===stage.id?'active':''}" onclick="setGww2Stage('${s.id}')"><strong>${s.label}</strong><span>${s.title.split('(')[0].trim()}</span></button>`).join('')}
+      </div>
+
+      <div style="background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:9px;padding:10px 14px;font-size:.91em;margin-bottom:10px;">
+        <strong>${stage.title}:</strong> ${stage.summary}
+      </div>
+
+      <div class="gww2-toggles">
+        <span style="font-size:11.5px;font-weight:800;color:var(--text-muted);">5 OVERLAY LAYERS:</span>
+        ${W.themes.map(t => {
+          const on = !!gww2State.themes[t.id];
+          return `<button class="gww2-t-chip" style="${on?`background:${t.color};border-color:${t.color};color:#fff;`:`border-color:${t.color};color:${t.color};`}" onclick="toggleGww2Theme('${t.id}')">${on?'✓ ':''}${t.icon} ${t.name}</button>`;
+        }).join('')}
+      </div>
+
+      <div class="gww2-presets">
+        <button class="pill-btn" style="font-size:11.5px;padding:4px 10px;" onclick="applyGww2Preset('all')">Show All 5</button>
+        <button class="pill-btn" style="font-size:11.5px;padding:4px 10px;" onclick="applyGww2Preset('homefront')">🏭+🏠 Home Front (Econ &amp; Social)</button>
+        <button class="pill-btn" style="font-size:11.5px;padding:4px 10px;" onclick="applyGww2Preset('opposition')">✊ Opposition Spectrum Only</button>
+        <button class="pill-btn" style="font-size:11.5px;padding:4px 10px;" onclick="applyGww2Preset('holocaust')">🕯️ Holocaust Escalation Only</button>
+        <button class="pill-btn ${gww2State.showHolocaustChain?'primary':''}" style="font-size:11.5px;padding:4px 10px;" onclick="toggleHolocaustChain()">⚡ 1939–45 Escalation Tracker</button>
+      </div>
+    </div>
+
+    <div class="gww2-layout">
+      <div class="prose-card" style="padding:14px;">
+        <div class="gww2-svg-wrap">
+          <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+            <image href="${stage.mapFile}" x="0" y="0" width="800" height="600" preserveAspectRatio="xMidYMid slice"/>
+            ${pinsSvg}
+          </svg>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:12px;color:var(--text-muted);">
+          <span>Click any numbered pin on the map (or in the list) for A* historiography &amp; exam links.</span>
+          <button class="pill-btn" style="font-size:11.5px;padding:4px 10px;" onclick="openLightbox('${stage.mapFile}','${stage.title.replace(/'/g, '&#39;')}')">🔍 Zoom Full Map</button>
+        </div>
+      </div>
+
+      ${detailCard}
+    </div>
+
+    ${holChainHtml}`;
+}
+
 
 /* Text-to-Speech */
 function stopTTS() {
