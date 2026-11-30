@@ -597,7 +597,7 @@ body {
   </div>
 </div>
 
-<script src="germany_data.js?v=202606"></script>
+<script src="germany_data.js?v=202607"></script>
 <script>
 const APP_DATA = window.APP_DATA;
 
@@ -698,6 +698,7 @@ function renderDashboard(ragOnly = 'ALL') {
       <p>Interactive 2026–2027 Revision Companion · Full A* content, sub-topic quizzes, flashcards, verified 2017–2025 past questions &amp; dyslexia-friendly controls.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <button class="pill-btn" style="background:#fff;color:#4f46e5;border:none;font-weight:700;" onclick="openSubtopic('${subs[0]?subs[0].id:'1A'}')">Start Revising →</button>
+        ${Array.isArray(APP_DATA.glossaryItems) && APP_DATA.glossaryItems.length ? `<button class="pill-btn" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35);" onclick="openView('glossary')">📖 Glossary &amp; Vocab Cards</button>` : ''}
         <button class="pill-btn" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35);" onclick="openView('ww2atlas')">🗺️ WWII &amp; Holocaust Atlas</button>
         <button class="pill-btn" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35);" onclick="openView('exams')">🎯 Exam Skills &amp; Past Papers</button>
       </div>
