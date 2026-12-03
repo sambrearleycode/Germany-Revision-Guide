@@ -809,10 +809,9 @@ function renderDashboard(ragOnly = 'ALL') {
   const filtered = ragOnly === 'NEED' ? subs.filter(s => state.rag[s.id] !== 'green') : subs;
 
   let html = `
-    <div class="hero-card">
-      <h1>AQA 2O Democracy &amp; Nazism: Germany (1918–1945)</h1>
-      <p>Interactive 2026–2027 Revision Companion · Full A* content, sub-topic quizzes, flashcards, verified 2017–2025 past questions &amp; dyslexia-friendly controls.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <div class="hero-card" style="text-align:center;">
+      <h1 style="margin-bottom:16px;">AQA 2O Democracy &amp; Nazism: Germany (1918–1945)</h1>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
         <button class="pill-btn" style="background:#fff;color:#4f46e5;border:none;font-weight:700;" onclick="openSubtopic('${subs[0]?subs[0].id:'1A'}')">Start Revising →</button>
         ${Array.isArray(APP_DATA.glossaryItems) && APP_DATA.glossaryItems.length ? `<button class="pill-btn" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35);" onclick="openView('glossary')">📖 Glossary &amp; Vocab Cards</button>` : ''}
         ${Array.isArray(APP_DATA.additionalResources) && APP_DATA.additionalResources.length ? `<button class="pill-btn" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35);" onclick="openView('resources')">🎬 Additional Resources</button>` : ''}
