@@ -626,21 +626,21 @@ body {
 .gww2-n-row.active { background:var(--surface); border-color:var(--accent); font-weight:700; box-shadow:var(--shadow); }
 .gww2-badge { display:inline-block; font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; color:#fff; }
 .gww2-hist-box { background:var(--accent-soft); border-left:4px solid var(--accent); border-radius:9px; padding:10px 13px; font-size:.9em; margin-bottom:10px; }
-.gww2-exam-box { background:var(--surface-2); border-left:4px solid #059669; border-radius:9px; padding:10px 13px; font-size:.9em; }
+.gww2-exam-box { background:var(--surface-2); border-left:4px solid #2e6053; border-radius:9px; padding:10px 13px; font-size:.9em; }
 .gww2-cta {
   display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
   background:var(--accent-soft); border:1.5px solid var(--accent); border-radius:12px;
   padding:12px 16px; margin:0 0 18px;
 }
 .gww2-hol-chain {
-  background:var(--surface); border:1.5px solid #991b1b; border-radius:14px;
+  background:var(--surface); border:1.5px solid #7f323e; border-radius:14px;
   padding:16px 18px; margin-top:16px; box-shadow:var(--shadow);
 }
 .gww2-hol-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:10px; margin-top:10px; }
 @media (max-width:860px) { .gww2-hol-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
 @media (max-width:520px) { .gww2-hol-grid { grid-template-columns:1fr; } }
 .gww2-hol-col {
-  background:var(--surface-2); border:1px solid var(--border); border-top:3px solid #991b1b;
+  background:var(--surface-2); border:1px solid var(--border); border-top:3px solid #7f323e;
   border-radius:10px; padding:10px 12px; font-size:12.5px; cursor:pointer;
 }
 
@@ -2301,10 +2301,10 @@ function renderDashboard(ragOnly = 'ALL') {
     </div>
     ${renderDashRankBanner()}
     <div class="stats-grid">
-      <div class="stat-card">${ringSVG(overall, '#4f46e5')}<div class="stat-meta"><h3>Overall Mastery</h3><div class="big">${overall}%</div></div></div>
-      <div class="stat-card">${ringSVG(Math.round(greenCnt/total*100), '#10b981')}<div class="stat-meta"><h3>Rated Green (RAG)</h3><div class="big">${greenCnt} / ${subs.length}</div></div></div>
-      <div class="stat-card">${ringSVG(Math.round(quizDone/total*100), '#f59e0b')}<div class="stat-meta"><h3>Quizzes Mastered (75%+)</h3><div class="big">${quizDone} / ${subs.length}</div></div></div>
-      <div class="stat-card">${ringSVG(Math.round(fcDone/total*100), '#7c3aed')}<div class="stat-meta"><h3>Flashcard Decks Cleared</h3><div class="big">${fcDone} / ${subs.length}</div></div></div>
+      <div class="stat-card">${ringSVG(overall, '#2b4870')}<div class="stat-meta"><h3>Overall Mastery</h3><div class="big">${overall}%</div></div></div>
+      <div class="stat-card">${ringSVG(Math.round(greenCnt/total*100), '#2e6053')}<div class="stat-meta"><h3>Rated Green (RAG)</h3><div class="big">${greenCnt} / ${subs.length}</div></div></div>
+      <div class="stat-card">${ringSVG(Math.round(quizDone/total*100), '#8c6229')}<div class="stat-meta"><h3>Quizzes Mastered (75%+)</h3><div class="big">${quizDone} / ${subs.length}</div></div></div>
+      <div class="stat-card">${ringSVG(Math.round(fcDone/total*100), '#5b466b')}<div class="stat-meta"><h3>Flashcard Decks Cleared</h3><div class="big">${fcDone} / ${subs.length}</div></div></div>
     </div>
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
       <h2 style="margin:0;font-size:19px;">Historical Periods (1918&ndash;1945)</h2>
@@ -4446,18 +4446,18 @@ function renderGermanyWw2Atlas() {
     cityCounts[n.cityKey] = occ + 1;
     const off = offsets[occ % offsets.length];
     const cx = base.x + off[0], cy = base.y + off[1];
-    const th = themeById[n.theme] || { color: '#1d4ed8', icon: '•' };
+    const th = themeById[n.theme] || { color: '#2b4870', icon: '•' };
     const active = selNode && selNode.id === n.id;
     const r = active ? 16.5 : 13;
     return `<g class="gww2-pin" onclick="selectGww2Node('${n.id}')">
       <title>${n.date} — ${n.title} (${n.location})</title>
-      <circle cx="${cx}" cy="${cy}" r="${r}" fill="${th.color}" stroke="${active?'#fde68a':'#ffffff'}" stroke-width="${active?3.4:2}"/>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="${th.color}" stroke="${active?'#dfc384':'#ffffff'}" stroke-width="${active?3.4:2}"/>
       <text x="${cx}" y="${cy+4.2}" text-anchor="middle" fill="#ffffff" font-size="${active?11.5:10}" font-weight="800">${idx+1}</text>
     </g>`;
   }).join('');
 
   const detailCard = selNode ? `
-    <div class="prose-card" id="ttsTarget" style="border-top:5px solid ${(themeById[selNode.theme]||{}).color||'#1d4ed8'};">
+    <div class="prose-card" id="ttsTarget" style="border-top:5px solid ${(themeById[selNode.theme]||{}).color||'#2b4870'};">
       <div class="gww2-below-grid">
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
@@ -4489,14 +4489,14 @@ function renderGermanyWw2Atlas() {
   const holChainHtml = gww2State.showHolocaustChain ? `
     <div class="gww2-hol-chain">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-        <h3 style="margin:0;color:#991b1b;"> Cumulative Radicalisation Tracker: Anti-Semitic Policy Escalation (1939–1945)</h3>
+        <h3 style="margin:0;color:#7f323e;"> Cumulative Radicalisation Tracker: Anti-Semitic Policy Escalation (1939–1945)</h3>
         <button class="pill-btn" onclick="toggleHolocaustChain()">Hide Tracker ✕</button>
       </div>
       <div class="gww2-hol-grid">
         ${W.stages.map(st => {
           const hNodes = W.nodes.filter(n => n.stage === st.id && n.theme === 'holocaust');
           return `<div class="gww2-hol-col" onclick="gww2State.themes.holocaust=true;setGww2Stage('${st.id}')">
-            <strong style="color:#991b1b;display:block;margin-bottom:5px;">${st.label}</strong>
+            <strong style="color:#7f323e;display:block;margin-bottom:5px;">${st.label}</strong>
             <ul style="margin:0;padding-left:1.2em;">${hNodes.map(hn => `<li style="margin-bottom:4px;"><strong>${hn.date}:</strong> ${hn.title}</li>`).join('')}</ul>
           </div>`;
         }).join('')}
