@@ -1,6 +1,6 @@
 # Full Stop History — AQA A-Level History 2O: Democracy and Nazism — Germany, 1918–1945
 
-Interactive, accessibility-first revision web app companion created by **Samuel Brearley** (**Full Stop History**) for students studying **AQA 7042/2O (Democracy and Nazism: Germany, 1918–1945)**.
+Interactive, accessibility-first revision web app companion created by **Full Stop History** for students studying **AQA 7042/2O (Democracy and Nazism: Germany, 1918–1945)**.
 
 ---
 
@@ -38,5 +38,5 @@ Interactive, accessibility-first revision web app companion created by **Samuel 
 ---
 
 ## Credits & Copyright
-- **Revision Content & Web App:** © Samuel Brearley (Full Stop History). All rights reserved. Provided free for educational use by students; please do not redistribute or republish commercially without permission.
+- **Revision Content & Web App:** © 2026 Full Stop History. All rights reserved. Provided free for educational use by students; please do not redistribute or republish commercially without permission.
 - **Archive Photographs:** Sourced from the German Federal Archives (*Bundesarchiv*) and Wikimedia Commons under CC BY-SA / Public Domain licences; individual attributions appear beneath each image in the app.
