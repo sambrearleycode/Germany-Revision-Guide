@@ -2487,6 +2487,7 @@ function renderNav() {
     { type:'progress', icon:'', label:'Progress, Timer & Trophies' },
     { type:'timeline', icon:'', label:'Master Timeline (1918–1945)' },
     { type:'ww2atlas', icon:'', label:'WWII & Holocaust Atlas (1939–45)' },
+    { type:'breadth', icon:'', label:'Thematic Overview (1918–1945)' },
     { type:'historiography', icon:'', label:'A* Historiography Hub' },
     ...(Array.isArray(APP_DATA.glossaryItems) && APP_DATA.glossaryItems.length ? [{ type:'glossary', icon:'', label:'Glossary & Who\'s Who' }] : []),
     ...(Array.isArray(APP_DATA.additionalResources) && APP_DATA.additionalResources.length ? [{ type:'resources', icon:'', label:'Additional Resources & Log' }] : []),
@@ -2542,6 +2543,7 @@ function renderDashboard(ragOnly = 'ALL') {
         ${Array.isArray(APP_DATA.glossaryItems) && APP_DATA.glossaryItems.length ? `<button class="pill-btn osh-cta-glass" onclick="openView('glossary')"> Glossary &amp; Who's Who</button>` : ''}
         ${Array.isArray(APP_DATA.additionalResources) && APP_DATA.additionalResources.length ? `<button class="pill-btn osh-cta-glass" onclick="openView('resources')"> Additional Resources</button>` : ''}
         <button class="pill-btn osh-cta-glass" onclick="openView('ww2atlas')">WWII &amp; Holocaust Atlas</button>
+        <button class="pill-btn osh-cta-glass" onclick="openView('breadth')">Thematic Overview</button>
         <button class="pill-btn osh-cta-glass" onclick="openView('exams')">Exam Skills &amp; Past Papers</button>
         ${APP_DATA.subtopics.some(s => s.quiz && s.quiz.length) ? `<button class="pill-btn osh-cta-glass" onclick="openView('arena')"> Play with Friends</button>` : ''}
         <button class="pill-btn fsh-print-cta" onclick="openPrintRevisionGuide()">Print Friendly Revision Guide</button>
@@ -3435,6 +3437,7 @@ function openView(type) {
   else if (type === 'progress') renderProgress();
   else if (type === 'timeline') renderTimeline();
   else if (type === 'ww2atlas') renderGermanyWw2Atlas();
+  else if (type === 'breadth') renderBreadth();
   else if (type === 'historiography') renderHistoriography();
   else if (type === 'glossary') renderGlossary();
   else if (type === 'resources') renderResources();
@@ -3456,6 +3459,42 @@ function renderTimeline() {
     </div>`;
 }
 
+window.fshBreadthIdx = 0;
+function setBreadthMatrix(idx) { window.fshBreadthIdx = idx; renderBreadth(); }
+function renderBreadth() {
+  document.getElementById('crumb').textContent = 'Thematic Overview (1918–1945)';
+  const mats = APP_DATA.breadthMatrices || [];
+  if (!mats.length) { document.getElementById('app').innerHTML = '<div class="prose-card">Thematic overview loading...</div>'; return; }
+  if (window.fshBreadthIdx >= mats.length) window.fshBreadthIdx = 0;
+  const cur = mats[window.fshBreadthIdx];
+  const tabs = mats.map((m, i) => `<button class="ps-type-btn ${i===window.fshBreadthIdx?'active':''}" onclick="setBreadthMatrix(${i})">${m.theme}</button>`).join('');
+  const rows = (cur.eras || []).map(er => {
+    const tps = Array.isArray(er.keyTurningPoints) ? '<ul style="margin:0;padding-left:16px;">' + er.keyTurningPoints.map(tp => `<li>${tp}</li>`).join('') + '</ul>' : (er.keyTurningPoints || '');
+    return `<tr>
+      <td><strong>${er.period}</strong></td>
+      <td>${er.summary || er.royalAuthority || er.federalRole || ''}</td>
+      <td>${tps}</td>
+      <td>${er.changeVsContinuity || ''}</td>
+    </tr>`;
+  }).join('');
+  document.getElementById('app').innerHTML = `
+    <div class="prose-card" id="ttsTarget">
+      <span class="badge" style="margin-bottom:6px;">AQA 7042/2O &middot; 27-Year Depth Synthesis</span>
+      <h1 style="margin:0 0 6px;font-size:1.5em;">Thematic Overview (1918–1945)</h1>
+      <p style="margin:0 0 14px;color:var(--text-muted);font-size:13.5px;">Trace <strong>thematic change, continuity, and turning points</strong> across periods to build A* Section A &amp; Section B arguments.</p>
+      <div class="ps-type-bar" style="margin-bottom:14px;">${tabs}</div>
+      <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin-bottom:16px;">
+        <strong>Exam Essay &amp; Source Focus:</strong> ${cur.questionFocus}
+      </div>
+      <div style="overflow-x:auto;margin-bottom:16px;">
+        <table>
+          <thead><tr><th>Era / Phase</th><th>${cur.col2Title || 'Key Developments & Policy'}</th><th>Key Turning Points</th><th>Change vs. Continuity</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+      <div class="fsh-sig-box"><strong>A* Thematic Exam Verdict:</strong> ${cur.examVerdict}</div>
+    </div>`;
+}
 function renderHistoriography() {
   document.getElementById('crumb').textContent = 'A* Historiography Hub';
   document.getElementById('app').innerHTML = `
@@ -7375,41 +7414,24 @@ if (typeof checkGamificationMilestones === 'function') {
 
 /* 4. Bauhaus / Art Deco Brushed Nickel & Brass Chronometer Progress Dials */
 ringSVG = function(pct, color) {
-  const safePct = Math.max(0, Math.min(100, Number(pct) || 0));
-  const r = 34.5, c = 2 * Math.PI * r;
-  const off = c - (safePct / 100) * c;
-  const deg = (safePct / 100) * 360;
-
-  let batons = '';
-  for (let i = 0; i < 12; i++) {
-    const a = (i * 30) * Math.PI / 180;
-    const isCard = (i % 3 === 0);
-    const r1 = isCard ? 28.8 : 31.2;
-    const r2 = 36.2;
-    const x1 = (40 + r1 * Math.sin(a)).toFixed(2);
-    const y1 = (40 - r1 * Math.cos(a)).toFixed(2);
-    const x2 = (40 + r2 * Math.sin(a)).toFixed(2);
-    const y2 = (40 - r2 * Math.cos(a)).toFixed(2);
-    batons += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${isCard ? '#dfc384' : '#c8d0dc'}" stroke-width="${isCard ? '2.1' : '1.05'}" stroke-linecap="square" stroke-opacity="${isCard ? '0.95' : '0.7'}"/>`;
+  const safePct = Math.max(0, Math.min(100, Number(pct) || 0)), r = 35.8, c = 2 * Math.PI * r, off = c - (safePct / 100) * c, deg = (safePct / 100) * 360;
+  const rimCol = color || '#dfc384';
+  let ticks = '';
+  for (let i = 0; i < 24; i++) {
+    const a = (i * 15) * Math.PI / 180, major = (i % 2 === 0), r1 = major ? 24.0 : 25.5;
+    ticks += `<line x1="${(40+r1*Math.sin(a)).toFixed(2)}" y1="${(40-r1*Math.cos(a)).toFixed(2)}" x2="${(40+33.2*Math.sin(a)).toFixed(2)}" y2="${(40-33.2*Math.cos(a)).toFixed(2)}" stroke="#dfe6f0" stroke-width="${major ? '1.4' : '0.9'}" stroke-linecap="round"/>`;
   }
-
-  return `<div class="ring-wrap hc-clock-wrap" title="Bauhaus Chronometer Dial — ${safePct}%">
+  return `<div class="ring-wrap hc-clock-wrap" title="Berlin Weltzeituhr 24-Hour Dial — ${safePct}%">
     <svg viewBox="0 0 80 80" aria-hidden="true">
-      <circle cx="40" cy="40" r="38.5" fill="#101d35" stroke="#c8d0dc" stroke-width="1.6"/>
-      <circle cx="40" cy="40" r="36.6" fill="none" stroke="#c4a464" stroke-width="0.65" stroke-opacity="0.65"/>
-      <circle cx="40" cy="40" r="27.2" fill="#172d54" stroke="#c8d0dc" stroke-width="0.85" stroke-opacity="0.72"/>
-      <circle cx="40" cy="40" r="21.0" fill="none" stroke="rgba(223,195,132,0.34)" stroke-width="0.75"/>
-      ${batons}
-      <circle cx="40" cy="40" r="${r}" fill="none" stroke="rgba(200,208,220,0.16)" stroke-width="2.9"/>
-      <circle cx="40" cy="40" r="${r}" fill="none" stroke="#dfc384" stroke-width="2.9" stroke-linecap="butt"
-        stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}" transform="rotate(-90 40 40)"/>
-      <g class="hc-hand" transform="rotate(${deg.toFixed(1)} 40 40)">
-        <polygon points="39.2,40 40.8,40 40.35,8.8 39.65,8.8" fill="#f0da9e"/>
-        <circle cx="40" cy="14" r="2.1" fill="#101d35" stroke="#dfc384" stroke-width="1.1"/>
-      </g>
-      <circle cx="40" cy="40" r="15.0" fill="#0d182d" stroke="#c4a464" stroke-width="1.35"/>
+      <circle cx="40" cy="40" r="38.2" fill="#132544" stroke="#c8d2de" stroke-width="1.7"/>
+      <circle cx="40" cy="40" r="33.5" fill="#1b3560" stroke="#c8d2de" stroke-width="0.9"/>
+      ${ticks}
+      <circle cx="40" cy="40" r="${r}" fill="none" stroke="rgba(200,210,222,0.22)" stroke-width="2.8"/>
+      <circle cx="40" cy="40" r="${r}" fill="none" stroke="${rimCol}" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}" transform="rotate(-90 40 40)"/>
+      <g class="hc-hand" transform="rotate(${deg.toFixed(1)} 40 40)"><rect x="38.8" y="8" width="2.4" height="32" fill="#e6ecf5"/><rect x="38.8" y="8" width="2.4" height="6" fill="#dfc384"/></g>
+      <circle cx="40" cy="40" r="14.2" fill="#0e1b33" stroke="#c8d2de" stroke-width="1.2"/>
     </svg>
-    <div class="ring-val">${safePct}%</div>
+    <div class="ring-val" style="color:#e6ecf5;">${safePct}%</div>
   </div>`;
 };
 
